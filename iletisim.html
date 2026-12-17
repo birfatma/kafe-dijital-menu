@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bir Kafe Trabzon iletişim bilgileri, konum ve masa rezervasyon formu.">
+  <title>Bir Kafe Trabzon | İletişim &amp; Rezervasyon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Tüm sayfalarda ortak üst menü -->
+  <header class="site-header">
+    <div class="container header-icerik">
+      <a href="index.html" class="marka-logo">
+        Bir Kafe <span class="marka-sehir">Trabzon</span>
+      </a>
+
+      <nav id="ana-nav" class="ana-nav" aria-label="Ana gezinme">
+        <ul class="nav-listesi">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="menu.html" class="nav-link">Dijital Menü</a></li>
+          <li><a href="iletisim.html" class="nav-link aktif" aria-current="page">İletişim &amp; Rezervasyon</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-butonlar">
+        <button type="button" id="sepet-butonu" class="sepet-header-buton" aria-label="Sipariş listesini aç">
+          <span aria-hidden="true">🛒</span>
+          <span class="sepet-rozet" id="sepet-sayac">0</span>
+        </button>
+        <button type="button" id="tema-butonu" class="ikon-buton" aria-label="Karanlık modu aç veya kapat">
+          <span id="tema-ikon" aria-hidden="true">🌙</span>
+        </button>
+        <button
+          type="button"
+          id="menu-butonu"
+          class="ikon-buton mobil-menu-buton"
+          aria-label="Gezinme menüsünü aç veya kapat"
+          aria-expanded="false"
+          aria-controls="ana-nav"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sayfa-baslik">
+      <div class="container">
+        <h1>İletişim &amp; Masa Rezervasyonu</h1>
+        <p class="sayfa-alt-baslik">
+          Sorularınız veya masa ayırtmak için iletişim bilgilerimizi kullanabilir ya da formu doldurabilirsiniz.
+        </p>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <div class="container iletisim-grid">
+        <!-- İletişim Bilgileri ve Çalışma Durumu -->
+        <article class="iletisim-karti">
+          <h2>Bize Ulaşın</h2>
+          <p class="durum-rozeti" id="acik-durum-rozeti" aria-live="polite">Çalışma durumu kontrol ediliyor...</p>
+          <ul class="iletisim-listesi">
+            <li><strong>Konum:</strong> Ortahisar / Trabzon</li>
+            <li><strong>Telefon:</strong> 0 (462) 555 61 61</li>
+            <li><strong>E-posta:</strong> merhaba@birkafe.com</li>
+            <li><strong>Instagram:</strong> @birkafetrb</li>
+          </ul>
+          <p class="iletisim-not">
+            6 kişi ve üzeri grup rezervasyonları için en az 1 gün önceden bilgi vermenizi rica ederiz.
+          </p>
+        </article>
+
+        <!-- Doğrulamalı İletişim ve Rezervasyon Formu -->
+        <article class="form-karti">
+          <h2>Rezervasyon / Mesaj Formu</h2>
+          <form id="iletisim-formu" novalidate>
+            <div class="form-grup">
+              <label for="konu">Talep Türü *</label>
+              <select id="konu" name="konu" required>
+                <option value="Masa Rezervasyonu">Masa Rezervasyonu</option>
+                <option value="Grup Etkinliği">Grup Etkinliği</option>
+                <option value="Öneri ve Geri Bildirim">Öneri ve Geri Bildirim</option>
+              </select>
+            </div>
+
+            <div class="form-grup">
+              <label for="ad-soyad">Ad Soyad *</label>
+              <input
+                type="text"
+                id="ad-soyad"
+                name="adSoyad"
+                required
+                minlength="3"
+                maxlength="60"
+                placeholder="Örn: Fatma Bir"
+              >
+              <span class="form-hata" id="hata-ad-soyad" role="alert"></span>
+            </div>
+
+            <div class="form-grup">
+              <label for="eposta">E-posta Adresi *</label>
+              <input
+                type="email"
+                id="eposta"
+                name="eposta"
+                required
+                placeholder="ornek@eposta.com"
+              >
+              <span class="form-hata" id="hata-eposta" role="alert"></span>
+            </div>
+
+            <div class="form-iki-sutun">
+              <div class="form-grup">
+                <label for="tarih">Tarih (Opsiyonel)</label>
+                <input type="date" id="tarih" name="tarih">
+                <span class="form-hata" id="hata-tarih" role="alert"></span>
+              </div>
+
+              <div class="form-grup">
+                <label for="kisi-sayisi">Kişi Sayısı (Opsiyonel)</label>
+                <input
+                  type="number"
+                  id="kisi-sayisi"
+                  name="kisiSayisi"
+                  min="1"
+                  max="12"
+                  placeholder="Örn: 2"
+                >
+                <span class="form-hata" id="hata-kisi-sayisi" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-grup">
+              <div class="etiket-sayac-satiri">
+                <label for="mesaj">Mesajınız veya Rezervasyon Notu *</label>
+                <span class="karakter-sayac" id="mesaj-sayac">0 / 500</span>
+              </div>
+              <textarea
+                id="mesaj"
+                name="mesaj"
+                rows="4"
+                required
+                minlength="10"
+                maxlength="500"
+                placeholder="Saat, masa tercihi veya talebinizi yazın (en az 10 karakter)..."
+              ></textarea>
+              <span class="form-hata" id="hata-mesaj" role="alert"></span>
+            </div>
+
+            <button type="submit" class="buton buton-birincil">Gönder</button>
+
+            <div id="form-sonuc" class="form-sonuc" role="status" aria-live="polite"></div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular (Accordion) -->
+    <section class="bolum bolum-vurgu">
+      <div class="container">
+        <h2 class="bolum-baslik">Sıkça Sorulan Sorular</h2>
+        <div class="sss-listesi">
+          <article class="sss-oge">
+            <button type="button" class="sss-soru" aria-expanded="false">
+              <span>Bitkisel süt ve vegan seçenekleriniz var mı?</span>
+              <span class="sss-ikon" aria-hidden="true">+</span>
+            </button>
+            <div class="sss-cevap">
+              <p>Evet, tüm sütlü kahvelerimizde yulaf ve badem sütü seçeneğimiz mevcuttur. Dijital menüdeki "Sadece Vegan" filtresiyle tüm vegan ürünleri kolayca görebilirsiniz.</p>
+            </div>
+          </article>
+
+          <article class="sss-oge">
+            <button type="button" class="sss-soru" aria-expanded="false">
+              <span>Ders çalışmak için priz ve Wi-Fi imkânı sunuyor musunuz?</span>
+              <span class="sss-ikon" aria-hidden="true">+</span>
+            </button>
+            <div class="sss-cevap">
+              <p>Evet, tüm çalışma masalarımızda priz ve yüksek hızlı ücretsiz Wi-Fi bağlantısı bulunmaktadır.</p>
+            </div>
+          </article>
+
+          <article class="sss-oge">
+            <button type="button" class="sss-soru" aria-expanded="false">
+              <span>Masa rezervasyonu yapmak zorunlu mu?</span>
+              <span class="sss-ikon" aria-hidden="true">+</span>
+            </button>
+            <div class="sss-cevap">
+              <p>Hayır, dilediğiniz zaman doğrudan gelebilirsiniz. Hafta sonu akşam saatleri ve 6 kişi üzeri gruplar için önceden rezervasyon yapmanızı öneririz.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-icerik">
+      <p>&copy; 2026 Bir Kafe • Trabzon. Tüm hakları saklıdır.</p>
+      <p>CEN303 Web Mobil Programlama Projesi</p>
+    </div>
+  </footer>
+
+  <!-- Sipariş Listesi (Sepet) Penceresi -->
+  <div id="sepet-modal" class="modal-katman" role="dialog" aria-modal="true" aria-labelledby="sepet-modal-baslik" hidden>
+    <div class="modal-kutu sepet-modal-kutu">
+      <div class="modal-ust">
+        <h2 id="sepet-modal-baslik">Masa Sipariş Listem</h2>
+        <button type="button" id="sepet-kapat" class="ikon-buton" aria-label="Sipariş listesini kapat">✕</button>
+      </div>
+      <div id="sepet-icerik" class="sepet-icerik"></div>
+      <div class="sepet-alt">
+        <div class="sepet-toplam-satir">
+          <span>Tahmini Toplam</span>
+          <strong id="sepet-toplam">0 ₺</strong>
+        </div>
+        <div class="sepet-butonlar">
+          <button type="button" id="sepet-temizle" class="buton buton-ikincil">Listeyi Temizle</button>
+          <a href="menu.html" class="buton buton-birincil" id="sepet-menuye-don">Menüye Göz At</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yukarı Çık Butonu & Bildirim Alanı -->
+  <button type="button" id="yukari-cik-butonu" class="yukari-cik-buton" aria-label="Sayfanın başına dön">↑</button>
+  <div id="toast-kutusu" class="toast-kutusu" role="status" aria-live="polite"></div>
+</body>
+</html>

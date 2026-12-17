@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bir Kafe Trabzon dijital menüsü: sıcak içecekler, soğuk içecekler, tatlılar ve atıştırmalıklar.">
+  <title>Bir Kafe Trabzon | Dijital Menü</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Tüm sayfalarda ortak üst menü -->
+  <header class="site-header">
+    <div class="container header-icerik">
+      <a href="index.html" class="marka-logo">
+        Bir Kafe <span class="marka-sehir">Trabzon</span>
+      </a>
+
+      <nav id="ana-nav" class="ana-nav" aria-label="Ana gezinme">
+        <ul class="nav-listesi">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="menu.html" class="nav-link aktif" aria-current="page">Dijital Menü</a></li>
+          <li><a href="iletisim.html" class="nav-link">İletişim &amp; Rezervasyon</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-butonlar">
+        <button type="button" id="sepet-butonu" class="sepet-header-buton" aria-label="Sipariş listesini aç">
+          <span aria-hidden="true">🛒</span>
+          <span class="sepet-rozet" id="sepet-sayac">0</span>
+        </button>
+        <button type="button" id="tema-butonu" class="ikon-buton" aria-label="Karanlık modu aç veya kapat">
+          <span id="tema-ikon" aria-hidden="true">🌙</span>
+        </button>
+        <button
+          type="button"
+          id="menu-butonu"
+          class="ikon-buton mobil-menu-buton"
+          aria-label="Gezinme menüsünü aç veya kapat"
+          aria-expanded="false"
+          aria-controls="ana-nav"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sayfa Başlığı, Arama, Sıralama ve Ayrı Kategori Sekmeleri -->
+    <section class="sayfa-baslik">
+      <div class="container">
+        <h1>Dijital Menü</h1>
+        <p class="sayfa-alt-baslik">
+          Kategoriler arasında geçiş yapın, ürün arayın, detayları inceleyin ve masa sipariş listenizi hazırlayın.
+        </p>
+
+        <div class="menu-kontroller">
+          <div class="arama-filtre-satiri">
+            <div class="arama-kutusu">
+              <label for="menu-arama" class="ekran-okuyucu">Menüde ürün ara</label>
+              <input
+                type="search"
+                id="menu-arama"
+                class="arama-girdi"
+                placeholder="30 ürün içinde ara (ör. latte, waffle, vegan)..."
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="siralama-kutusu">
+              <label for="menu-siralama" class="ekran-okuyucu">Ürünleri sırala</label>
+              <select id="menu-siralama" class="siralama-secim">
+                <option value="varsayilan">Varsayılan Sıralama</option>
+                <option value="fiyat-artan">Fiyat: Düşükten Yükseğe</option>
+                <option value="fiyat-azalan">Fiyat: Yüksekten Düşüğe</option>
+                <option value="isim-az">İsme Göre (A → Z)</option>
+              </select>
+            </div>
+
+            <label class="vegan-filtre-etiket">
+              <input type="checkbox" id="vegan-filtre">
+              <span>Sadece Vegan</span>
+            </label>
+          </div>
+
+          <div class="kategori-cubugu" id="kategori-cubugu" role="tablist" aria-label="Menü kategorileri">
+            <button type="button" class="kategori-buton aktif" role="tab" aria-selected="true" data-kategori="Sıcak İçecekler">
+              Sıcak İçecekler (<span data-sayac="Sıcak İçecekler">0</span>)
+            </button>
+            <button type="button" class="kategori-buton" role="tab" aria-selected="false" data-kategori="Soğuk İçecekler">
+              Soğuk İçecekler (<span data-sayac="Soğuk İçecekler">0</span>)
+            </button>
+            <button type="button" class="kategori-buton" role="tab" aria-selected="false" data-kategori="Tatlılar">
+              Tatlılar (<span data-sayac="Tatlılar">0</span>)
+            </button>
+            <button type="button" class="kategori-buton" role="tab" aria-selected="false" data-kategori="Atıştırmalıklar">
+              Atıştırmalıklar (<span data-sayac="Atıştırmalıklar">0</span>)
+            </button>
+            <button type="button" class="kategori-buton" role="tab" aria-selected="false" data-kategori="favoriler" id="favoriler-butonu">
+              Favorilerim (<span id="favori-sayisi">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dinamik Ürün Listesi (Seçili kategori sekmesinin ürünleri ayrı ayrı gösterilir) -->
+    <section class="bolum">
+      <div class="container">
+        <div class="kategori-baslik-satiri" id="aktif-kategori-baslik-satiri">
+          <h2 class="kategori-baslik" id="aktif-kategori-baslik">Sıcak İçecekler</h2>
+          <span class="kategori-adet" id="aktif-kategori-adet">0 ürün</span>
+        </div>
+
+        <div id="menu-durum" class="durum-kutusu" role="status" aria-live="polite">
+          Menü yükleniyor...
+        </div>
+        <div id="menu-listesi" class="menu-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-icerik">
+      <p>&copy; 2026 Bir Kafe • Trabzon. Tüm hakları saklıdır.</p>
+      <p>CEN303 Web Mobil Programlama Projesi</p>
+    </div>
+  </footer>
+
+  <!-- Ürün Detay Penceresi (Modal) -->
+  <div id="urun-modal" class="modal-katman" role="dialog" aria-modal="true" aria-labelledby="modal-urun-baslik" hidden>
+    <div class="modal-kutu urun-modal-kutu">
+      <div class="modal-ust">
+        <span class="urun-kategori" id="modal-urun-kategori"></span>
+        <button type="button" id="urun-modal-kapat" class="ikon-buton" aria-label="Ürün detayını kapat">✕</button>
+      </div>
+      <div class="modal-gorsel-sarici">
+        <img id="modal-urun-gorsel" src="" alt="" class="modal-gorsel">
+        <span id="modal-urun-etiket" class="urun-etiket"></span>
+      </div>
+      <div class="modal-govde">
+        <div class="modal-baslik-fiyat">
+          <h2 id="modal-urun-baslik"></h2>
+          <strong class="urun-fiyat" id="modal-urun-fiyat"></strong>
+        </div>
+        <p id="modal-urun-aciklama" class="modal-aciklama"></p>
+        <ul class="modal-detay-listesi">
+          <li><strong>Porsiyon:</strong> <span id="modal-urun-porsiyon"></span></li>
+          <li><strong>İçerik / Alerjen:</strong> <span id="modal-urun-alerjen"></span></li>
+        </ul>
+        <div class="modal-aksiyonlar">
+          <button type="button" id="modal-sepete-ekle" class="buton buton-birincil">+ Sipariş Listesine Ekle</button>
+          <button type="button" id="modal-favori-buton" class="buton buton-ikincil">☆ Favorile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sipariş Listesi (Sepet) Penceresi -->
+  <div id="sepet-modal" class="modal-katman" role="dialog" aria-modal="true" aria-labelledby="sepet-modal-baslik" hidden>
+    <div class="modal-kutu sepet-modal-kutu">
+      <div class="modal-ust">
+        <h2 id="sepet-modal-baslik">Masa Sipariş Listem</h2>
+        <button type="button" id="sepet-kapat" class="ikon-buton" aria-label="Sipariş listesini kapat">✕</button>
+      </div>
+      <div id="sepet-icerik" class="sepet-icerik"></div>
+      <div class="sepet-alt">
+        <div class="sepet-toplam-satir">
+          <span>Tahmini Toplam</span>
+          <strong id="sepet-toplam">0 ₺</strong>
+        </div>
+        <div class="sepet-butonlar">
+          <button type="button" id="sepet-temizle" class="buton buton-ikincil">Listeyi Temizle</button>
+          <button type="button" id="sepet-onayla" class="buton buton-birincil">Sipariş Özeti Oluştur</button>
+        </div>
+        <p id="sepet-ozet-mesaj" class="sepet-ozet-mesaj" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yukarı Çık Butonu & Bildirim Alanı -->
+  <button type="button" id="yukari-cik-butonu" class="yukari-cik-buton" aria-label="Sayfanın başına dön">↑</button>
+  <div id="toast-kutusu" class="toast-kutusu" role="status" aria-live="polite"></div>
+</body>
+</html>

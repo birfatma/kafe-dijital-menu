@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bir Kafe Trabzon dijital menü, taze kavrulmuş kahveler, el yapımı tatlılar ve masa rezervasyonu.">
+  <title>Bir Kafe Trabzon | Ana Sayfa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Tüm sayfalarda ortak üst menü -->
+  <header class="site-header">
+    <div class="container header-icerik">
+      <a href="index.html" class="marka-logo">
+        Bir Kafe <span class="marka-sehir">Trabzon</span>
+      </a>
+
+      <nav id="ana-nav" class="ana-nav" aria-label="Ana gezinme">
+        <ul class="nav-listesi">
+          <li><a href="index.html" class="nav-link aktif" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="menu.html" class="nav-link">Dijital Menü</a></li>
+          <li><a href="iletisim.html" class="nav-link">İletişim &amp; Rezervasyon</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-butonlar">
+        <button type="button" id="sepet-butonu" class="sepet-header-buton" aria-label="Sipariş listesini aç">
+          <span aria-hidden="true">🛒</span>
+          <span class="sepet-rozet" id="sepet-sayac">0</span>
+        </button>
+        <button type="button" id="tema-butonu" class="ikon-buton" aria-label="Karanlık modu aç veya kapat">
+          <span id="tema-ikon" aria-hidden="true">🌙</span>
+        </button>
+        <button
+          type="button"
+          id="menu-butonu"
+          class="ikon-buton mobil-menu-buton"
+          aria-label="Gezinme menüsünü aç veya kapat"
+          aria-expanded="false"
+          aria-controls="ana-nav"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Bölüm: Karşılama (Hero) -->
+    <section class="hero">
+      <div class="container hero-icerik">
+        <div class="hero-ust-rozetler">
+          <p class="ust-etiket">Trabzon • Taze Kavrulmuş Çekirdekler</p>
+          <p class="durum-rozeti" id="acik-durum-rozeti" aria-live="polite">Çalışma durumu kontrol ediliyor...</p>
+        </div>
+        <h1>Bir Fincan Kahve, Bir Mola</h1>
+        <p class="hero-aciklama">
+          Trabzon'un kalbinde özenle seçilmiş nitelikli kahveler, günlük hazırlanan el yapımı tatlılar
+          ve Karadeniz sıcaklığıyla dolu bir ortam sizi bekliyor.
+        </p>
+        <div class="hero-aksiyonlar">
+          <a href="menu.html" class="buton buton-birincil">Dijital Menüyü İncele</a>
+          <a href="iletisim.html" class="buton buton-ikincil">Masa Rezervasyonu</a>
+        </div>
+
+        <div class="istatistik-seridi" aria-label="Kafe öne çıkan bilgileri">
+          <div class="istatistik-oge">
+            <strong>30</strong>
+            <span>Özel Menü Ürünü</span>
+          </div>
+          <div class="istatistik-oge">
+            <strong>%100</strong>
+            <span>Arabica Çekirdek</span>
+          </div>
+          <div class="istatistik-oge">
+            <strong>Günlük</strong>
+            <span>Taze Tatlı &amp; Fırın</span>
+          </div>
+          <div class="istatistik-oge">
+            <strong>Ücretsiz</strong>
+            <span>Hızlı Wi-Fi &amp; Priz</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Bölüm: Hızlı Kategori Kısayolları -->
+    <section class="bolum">
+      <div class="container">
+        <div class="bolum-ust">
+          <h2 class="bolum-baslik">Menü Kategorileri</h2>
+          <p class="bolum-alt-yazi">İstediğiniz kategoriye tek dokunuşla doğrudan geçin.</p>
+        </div>
+        <div class="kategori-kisayol-grid">
+          <a href="menu.html?kategori=S%C4%B1cak%20%C4%B0%C3%A7ecekler" class="kategori-kisayol-karti">
+            <span class="kisayol-ikon" aria-hidden="true">☕</span>
+            <h3>Sıcak İçecekler</h3>
+            <p>8 çeşit nitelikli kahve ve sıcak içecek</p>
+          </a>
+          <a href="menu.html?kategori=So%C4%9Fuk%20%C4%B0%C3%A7ecekler" class="kategori-kisayol-karti">
+            <span class="kisayol-ikon" aria-hidden="true">🧊</span>
+            <h3>Soğuk İçecekler</h3>
+            <p>8 çeşit buzlu kahve, çay ve smoothie</p>
+          </a>
+          <a href="menu.html?kategori=Tatl%C4%B1lar" class="kategori-kisayol-karti">
+            <span class="kisayol-ikon" aria-hidden="true">🍰</span>
+            <h3>Tatlılar</h3>
+            <p>7 çeşit günlük el yapımı tatlı</p>
+          </a>
+          <a href="menu.html?kategori=At%C4%B1%C5%9Ft%C4%B1rmal%C4%B1klar" class="kategori-kisayol-karti">
+            <span class="kisayol-ikon" aria-hidden="true">🥐</span>
+            <h3>Atıştırmalıklar</h3>
+            <p>7 çeşit taze fırın ürünü ve sandviç</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bölüm: Şefin Seçtikleri (data.json üzerinden dinamik yüklenir) -->
+    <section class="bolum bolum-vurgu">
+      <div class="container">
+        <div class="bolum-ust">
+          <h2 class="bolum-baslik">Şefin Seçtikleri</h2>
+          <p class="bolum-alt-yazi">Bir Kafe misafirlerinin en çok tercih ettiği imza lezzetler.</p>
+        </div>
+        <div id="one-cikan-durum" class="durum-kutusu" role="status" aria-live="polite">
+          Öne çıkan ürünler yükleniyor...
+        </div>
+        <div id="one-cikan-listesi" class="one-cikan-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Bölüm: Neden Bir Kafe? -->
+    <section class="bolum">
+      <div class="container">
+        <h2 class="bolum-baslik">Neden Bir Kafe?</h2>
+        <div class="ozellik-grid">
+          <article class="bilgi-karti">
+            <h3>Günlük Taze Kavrum</h3>
+            <p>%100 Arabica çekirdeklerle her gün taze öğütülüp demlenen sıcak ve soğuk kahveler.</p>
+          </article>
+
+          <article class="bilgi-karti">
+            <h3>El Yapımı Tatlılar</h3>
+            <p>Her sabah mutfağımızda hazırlanan katkısız cheesecake, kruvasan ve günlük pastalar.</p>
+          </article>
+
+          <article class="bilgi-karti">
+            <h3>Hızlı QR Dijital Menü</h3>
+            <p>Telefonunuzdan kategorilere göz atın, favorilerinizi kaydedin ve masa sipariş listenizi oluşturun.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Bölüm: Hakkımızda ve Çalışma Saatleri -->
+    <section class="bolum bolum-vurgu">
+      <div class="container hakkimizda-grid">
+        <article class="hakkimizda-karti">
+          <h2>Hikâyemiz</h2>
+          <p>
+            Bir Kafe, Trabzon'da ders çalışmak, arkadaşlarla buluşmak veya Karadeniz havasında
+            günün yorgunluğunu iyi bir kahveyle atmak isteyen herkes için kuruldu.
+          </p>
+          <p>
+            Bitkisel süt seçeneklerimiz, vegan alternatiflerimiz ve mevsime göre yenilenen içecek
+            menümüzle her damak tadına hitap ediyoruz.
+          </p>
+        </article>
+
+        <article class="saatler-karti">
+          <h2>Çalışma Saatleri</h2>
+          <ul class="saatler-listesi">
+            <li><span>Hafta İçi</span><strong>08:00 – 22:30</strong></li>
+            <li><span>Cumartesi</span><strong>09:00 – 23:30</strong></li>
+            <li><span>Pazar</span><strong>09:30 – 22:00</strong></li>
+          </ul>
+          <p class="adres-bilgi">Konum: Ortahisar / Trabzon</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-icerik">
+      <p>&copy; 2026 Bir Kafe • Trabzon. Tüm hakları saklıdır.</p>
+      <p>CEN303 Web Mobil Programlama Projesi</p>
+    </div>
+  </footer>
+
+  <!-- Sipariş Listesi (Sepet) Penceresi -->
+  <div id="sepet-modal" class="modal-katman" role="dialog" aria-modal="true" aria-labelledby="sepet-modal-baslik" hidden>
+    <div class="modal-kutu sepet-modal-kutu">
+      <div class="modal-ust">
+        <h2 id="sepet-modal-baslik">Masa Sipariş Listem</h2>
+        <button type="button" id="sepet-kapat" class="ikon-buton" aria-label="Sipariş listesini kapat">✕</button>
+      </div>
+      <div id="sepet-icerik" class="sepet-icerik"></div>
+      <div class="sepet-alt">
+        <div class="sepet-toplam-satir">
+          <span>Tahmini Toplam</span>
+          <strong id="sepet-toplam">0 ₺</strong>
+        </div>
+        <div class="sepet-butonlar">
+          <button type="button" id="sepet-temizle" class="buton buton-ikincil">Listeyi Temizle</button>
+          <a href="menu.html" class="buton buton-birincil" id="sepet-menuye-don">Menüye Göz At</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yukarı Çık Butonu & Bildirim Alanı -->
+  <button type="button" id="yukari-cik-butonu" class="yukari-cik-buton" aria-label="Sayfanın başına dön">↑</button>
+  <div id="toast-kutusu" class="toast-kutusu" role="status" aria-live="polite"></div>
+</body>
+</html>
