@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Bir Kafe Trabzon dijital menüsü: sıcak içecekler, soğuk içecekler, tatlılar ve atıştırmalıklar.">
   <title>Bir Kafe Trabzon | Dijital Menü</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,6 +13,7 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
+  <a href="#ana-icerik" class="atla-link">Ana içeriğe atla</a>
   <!-- Tüm sayfalarda ortak üst menü -->
   <header class="site-header">
     <div class="container header-icerik">
@@ -49,7 +51,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="ana-icerik">
     <!-- Sayfa Başlığı, Arama, Sıralama ve Ayrı Kategori Sekmeleri -->
     <section class="sayfa-baslik">
       <div class="container">
@@ -138,8 +140,7 @@
         <span class="urun-kategori" id="modal-urun-kategori"></span>
         <button type="button" id="urun-modal-kapat" class="ikon-buton" aria-label="Ürün detayını kapat">✕</button>
       </div>
-      <div class="modal-gorsel-sarici">
-        <img id="modal-urun-gorsel" src="" alt="" class="modal-gorsel">
+      <div class="modal-gorsel-sarici" id="modal-gorsel-sarici">
         <span id="modal-urun-etiket" class="urun-etiket"></span>
       </div>
       <div class="modal-govde">
