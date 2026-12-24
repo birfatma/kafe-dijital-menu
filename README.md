@@ -1,6 +1,6 @@
 # Bir Kafe Trabzon – Dijital Menü Web Sitesi
 
-- **Canlı Site Adresi:** https://birfatma.github.io/kafe-dijital-menu/
+- **Canlı Site Adresi:** https://kafe-dijital-menu.vercel.app/
 - **GitHub Deposu:** https://github.com/birfatma/kafe-dijital-menu
 - **Ders:** CEN303 Web Mobil Programlama – Final Projesi
 
@@ -103,7 +103,23 @@ Misafirler telefonlarından veya bilgisayarlarından kafenin açık/kapalı duru
 
 ---
 
-## 6. Yapay Zekâ Kullanım Beyanı
+## 6. Ekran Görüntüleri
+
+### Ana Sayfa
+![Ana Sayfa Masaüstü](img/ekran-goruntuleri/anasayfa-masaustu.png)
+![Ana Sayfa Mobil](img/ekran-goruntuleri/anasayfa-mobil.png)
+
+### Dijital Menü
+![Dijital Menü Masaüstü](img/ekran-goruntuleri/menu-masaustu.png)
+![Dijital Menü Mobil](img/ekran-goruntuleri/menu-mobil.png)
+
+### İletişim & Rezervasyon
+![İletişim Masaüstü](img/ekran-goruntuleri/iletisim-masaustu.png)
+![İletişim Mobil](img/ekran-goruntuleri/iletisim-mobil.png)
+
+---
+
+## 7. Yapay Zekâ Kullanım Beyanı
 
 Bu proje, CEN303 ders kurallarına uygun olarak **Google Antigravity** yapay zekâ asistanı ile **karşılıklı iş birliği ve öğrenme süreci** içinde geliştirilmiştir. Yapay zekâ tek başına projeyi üretmemiş; adım adım rehberlik ederek, kod mantığını açıklayarak ve öğrencinin yönlendirmeleri doğrultusunda birlikte geliştirme yapılmıştır.
 
