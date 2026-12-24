@@ -32,8 +32,8 @@ body.karanlik-mod {
   --yuzey-vurgu: #1e2e47;
   --metin: #f1f5fb;
   --metin-ikincil: #b2c2d9;
-  --birincil: #d64572;
-  --birincil-koyu: #e6648c;
+  --birincil: #f07498;
+  --birincil-koyu: #f593af;
   --vurgu: #4db2f7;
   --vurgu-koyu: #79c5fa;
   --kenarlik: #2a3d5c;
@@ -41,6 +41,39 @@ body.karanlik-mod {
   --basari: #5fd192;
   --golge: 0 8px 24px rgba(0, 0, 0, 0.4);
   --golge-hover: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+body.karanlik-mod .marka-sehir,
+body.karanlik-mod .favori-buton.favori-aktif {
+  color: #0e1624;
+}
+
+body.karanlik-mod .atla-link,
+body.karanlik-mod .sepet-rozet,
+body.karanlik-mod .buton-birincil,
+body.karanlik-mod .urun-etiket,
+body.karanlik-mod .kart-buton-ekle,
+body.karanlik-mod .yukari-cik-buton {
+  background-color: #9e1d47;
+  border-color: #9e1d47;
+  color: #ffffff;
+}
+
+body.karanlik-mod .buton-birincil:hover,
+body.karanlik-mod .kart-buton-ekle:hover,
+body.karanlik-mod .yukari-cik-buton:hover {
+  background-color: #b52453;
+  border-color: #b52453;
+}
+
+body.karanlik-mod .kategori-buton.aktif {
+  background: linear-gradient(135deg, #9e1d47, #7d1538);
+  border-color: #c22d5d;
+  color: #ffffff;
+}
+
+body.karanlik-mod .ust-etiket {
+  background: linear-gradient(90deg, #9e1d47, #14649e);
 }
 
 /* 2. Temel Sıfırlama ve Tipografi */
@@ -187,7 +220,7 @@ textarea:focus {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  background-color: var(--vurgu);
+  background-color: var(--vurgu-koyu);
   color: #ffffff;
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
@@ -790,6 +823,7 @@ body.karanlik-mod .buton-ikincil:hover {
 
 .one-cikan-grid .urun-gorsel-sarici {
   height: 240px;
+  cursor: default;
 }
 
 .urun-gorsel {
