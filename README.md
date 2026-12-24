@@ -26,29 +26,30 @@ Misafirler telefonlarından veya bilgisayarlarından kafenin açık/kapalı duru
 
 | Katman | Gereksinim | Dosya ve Satır |
 | :--- | :--- | :--- |
-| **HTML** | En az 3 ayrı sayfa ve ortak gezinme menüsü | `index.html` (18–52), `menu.html` (18–52), `iletisim.html` (18–52) |
-| **HTML** | Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` (18, 24, 54, 56, 144, 190), `iletisim.html` (18, 24, 54, 64, 67, 205) |
+| **HTML** | En az 3 ayrı sayfa ve ortak gezinme menüsü | `index.html` (19–53), `menu.html` (19–53), `iletisim.html` (19–53) |
+| **HTML** | Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` (19, 25, 55, 57, 145, 191), `iletisim.html` (19, 25, 55, 65, 68, 206) |
 | **HTML** | `meta viewport` etiketi | `index.html` (5), `menu.html` (5), `iletisim.html` (5) |
-| **HTML** | Doğrulama nitelikli form (`required`, `type="email"`, `minlength`, `min`/`max`) | `iletisim.html` (84–161; `minlength="3"` 101. satır, `type="email"` 111. satır, `minlength="10"` 151. satır) |
-| **HTML** | Görsellerde anlamlı `alt` metni | `data.json` (her üründe `alt` alanı), `js/app.js` (456, 519. satır) |
+| **HTML** | Doğrulama nitelikli form (`required`, `type="email"`, `minlength`, `min`/`max`) | `iletisim.html` (85–162; `minlength="3"` 102. satır, `type="email"` 112. satır, `minlength="10"` 152. satır) |
+| **HTML** | Görsellerde anlamlı `alt` metni | `data.json` (her üründe `alt` alanı), `js/ortak.js` (496. satır), `js/menu.js` (87. satır) |
 | **CSS** | Tek harici stil dosyası | `css/style.css` (tüm sayfalarda `<head>` içinde 12. satır) |
 | **CSS** | CSS değişkenleri (`:root`) ve karanlık mod | `css/style.css` (`:root` 7–26. satır, `body.karanlik-mod` 29–78. satır) |
 | **CSS** | Flexbox kullanımı | `css/style.css` (`.header-icerik` 190. satır, `.nav-listesi` 295. satır, `.urun-alt-satir` 892. satır) |
 | **CSS** | CSS Grid kullanımı | `css/style.css` (`.istatistik-seridi` 439. satır, `.ozellik-grid` 548. satır, `.menu-grid` 792. satır) |
 | **CSS** | En az 2 kırılma noktalı medya sorgusu (telefon → tablet → masaüstü) | `css/style.css` (`@media (min-width: 768px)` 1451. satır, `@media (min-width: 1024px)` 1507. satır, `prefers-reduced-motion` 1532. satır) |
-| **CSS** | Mobilde açılıp kapanan menü | `css/style.css` (`.ana-nav` / `.ana-nav.acik` 282–293. satır) & `js/app.js` (92–112. satır) |
+| **CSS** | Mobilde açılıp kapanan menü | `css/style.css` (`.ana-nav` / `.ana-nav.acik` 282–293. satır) & `js/ortak.js` (87–107. satır) |
 | **CSS** | Geçiş (`transition`) ve animasyon (`@keyframes`) | `css/style.css` (`@keyframes kartGiris` 1419, `menuAcilis` 1430, `fadeIn` 1441. satır) |
 | **CSS** | `:hover` ve `:focus` durumları | `css/style.css` (`.atla-link:focus` 164, `a:focus`/`button:focus`/`input:focus` 169–176, `:hover` kuralları 213, 310, 342, 810. satırlar) |
-| **JS: DOM & Olaylar** | Harici `.js` dosyası (satır içi `onclick` yok) | `js/app.js` (`defer` ile bağlandı; HTML dosyalarında satır içi olay yok) |
-| **JS: DOM & Olaylar** | `addEventListener` ile 3+ farklı olay (`click`, `input`, `change`, `submit`, `keydown`, `scroll`) | `js/app.js` (`click` 80, `keydown` 105, `scroll` 165, `input` 834, `change` 842 & 850, `submit` 986. satır) |
-| **JS: DOM & Olaylar** | JSON verisinden `createElement` ile dinamik öğe oluşturma | `js/app.js` (`urunKartiOlustur` 509–622. satır, `sepetiCiz` 235–311. satır) |
-| **JS: DOM & Olaylar** | Arama, kategori sekmesi, sıralama ve vegan filtreleme | `js/app.js` (`menuyuFiltreleVeCiz` 683–754. satır, `menuSayfasiBaslat` 804–879. satır) |
-| **JS: DOM & Olaylar** | `classList` ile görünüm değiştirme (karanlık mod, mobil menü, aktif sekme, SSS) | `js/app.js` (70, 81, 101, 865, 1090. satırlar) |
-| **JS: Veri** | `fetch` ve `async/await` ile `data.json` çekme + yükleniyor & hata durumu | `js/app.js` (`oneCikanlariYukle` 627–657. satır, `menuVerisiniYukle` 756–802. satır) |
-| **JS: Veri** | `localStorage` ile veri saklama (tema, favoriler, sepet, form taslağı) | `js/app.js` (`depodanOku`/`depoyaYaz` 27–42. satır; anahtarlar 10–13. satır) |
-| **JS: Form** | `preventDefault` ile doğrulama, alan bazlı hata ve başarılı geri bildirim | `js/app.js` (`iletisimFormuBaslat` 907–1082. satır; `preventDefault` 987. satır) |
-| **Güvenli Kodlama** | Kullanıcı girdisi yalnızca `textContent` ile yazılır (`innerHTML` yok, API anahtarı yok) | `js/app.js` (1062, 1071. satırlar; proje genelinde `innerHTML` kullanımı **0**) |
-| **Kod Yönetimi** | Düzenli klasör yapısı (`css/`, `js/`, `img/`) ve açıklayıcı isimler | Kök dizin (`index.html`, `menu.html`, `iletisim.html`, `data.json`), `css/style.css`, `js/app.js`, `img/` |
+| **JS: DOM & Olaylar** | Modüler harici `.js` dosyaları (satır içi `onclick` yok) | `js/ortak.js`, `js/anasayfa.js`, `js/menu.js`, `js/iletisim.js` (`defer` ile bağlandı; HTML dosyalarında satır içi olay yok) |
+| **JS: DOM & Olaylar** | `addEventListener` ile 3+ farklı olay (`click`, `input`, `change`, `submit`, `keydown`, `scroll`) | `js/ortak.js` (`click` 75, `keydown` 101, `scroll` 160), `js/menu.js` (`input` 326, `change` 334 & 342), `js/iletisim.js` (`submit` 110) |
+| **JS: DOM & Olaylar** | JSON verisinden `createElement` ile dinamik öğe oluşturma | `js/ortak.js` (`urunKartiOlustur` 484–603. satır, `sepetiCiz` 346–426. satır) |
+| **JS: DOM & Olaylar** | Arama, kategori sekmesi, sıralama ve vegan filtreleme | `js/menu.js` (`sekmeDurumunuGuncelle` 146–158, `menuyuFiltreleVeCiz` 172–251, `menuSayfasiBaslat` 301–365. satır) |
+| **JS: DOM & Olaylar** | `classList` ile görünüm değiştirme (karanlık mod, mobil menü, aktif sekme, SSS) | `js/ortak.js` (65, 76, 96), `js/menu.js` (155), `js/iletisim.js` (214. satır) |
+| **JS: Erişilebilirlik** | Modallarda odak kilitleme (*focus trap*), `Escape` ve açan öğeye dönüş | `js/ortak.js` (`modalAc` 191–212, `modalKapat` 214–233, `modalKlavyeYonetimiBaslat` 235–271. satır) |
+| **JS: Veri** | `fetch` ve `async/await` ile `data.json` çekme + yükleniyor & hata durumu | `js/anasayfa.js` (`oneCikanlariYukle` 8–38. satır), `js/menu.js` (`menuVerisiniYukle` 253–299. satır) |
+| **JS: Veri** | `localStorage` ile veri saklama (tema, favoriler, sepet, form taslağı) | `js/ortak.js` (`depodanOku`/`depoyaYaz` 22–37. satır; anahtarlar 10–13. satır) |
+| **JS: Form** | `preventDefault` ile doğrulama, alan bazlı hata ve başarılı geri bildirim | `js/iletisim.js` (`iletisimFormuBaslat` 31–206. satır; `preventDefault` 111. satır) |
+| **Güvenli Kodlama** | Kullanıcı girdisi yalnızca `textContent` ile yazılır (`innerHTML` yok, API anahtarı yok) | `js/iletisim.js` (186, 195. satırlar; proje genelinde `innerHTML` kullanımı **0**) |
+| **Kod Yönetimi** | Düzenli klasör yapısı (`css/`, `js/`, `img/`) ve modüler dosyalar | Kök dizin (`index.html`, `menu.html`, `iletisim.html`, `data.json`), `css/style.css`, `js/` (`ortak.js`, `anasayfa.js`, `menu.js`, `iletisim.js`), `img/` |
 
 ---
 
